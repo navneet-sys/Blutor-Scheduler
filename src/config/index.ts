@@ -40,4 +40,5 @@ export const CRON_SCHEDULES = {
   DAILY_OVERVIEW_SNAPSHOT: '15 0 * * *',     // 00:15 IST (after DAU)
   ICM_DAILY_REPORT: '0 9 * * *',             // 9 AM IST daily
   NOTIFICATION_DIGEST: '0 10 * * *',         // 10 AM IST daily
+  AUDIENCE_SCORING: '0 2 * * *',             // 2 AM IST — percentiles + snapshots + rising-fan flags
 } as const;

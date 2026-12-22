@@ -14,6 +14,7 @@ import { runDailyOverviewSnapshot } from './jobs/dailyOverviewSnapshot.job';
 import { runCreatorDataRefresh } from './jobs/creatorDataRefresh.job';
 import { runICMDailyReport } from './jobs/icmDailyReport.job';
 import { runNotificationDigest } from './jobs/notificationDigest.job';
+import { runAudienceScoring } from './jobs/audienceScoring.job';
 import { PlatformType } from '@interfaces/platforms.interface';
 
 async function main() {
@@ -116,6 +117,13 @@ async function main() {
     schedule: CRON_SCHEDULES.NOTIFICATION_DIGEST,
     handler: runNotificationDigest,
     lockTtlHours: 1,
+  });
+
+  registerJob({
+    name: 'audience-scoring',
+    schedule: CRON_SCHEDULES.AUDIENCE_SCORING,
+    handler: runAudienceScoring,
+    lockTtlHours: 2,
   });
 
   startAllJobs();
